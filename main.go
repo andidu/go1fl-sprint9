@@ -1,7 +1,8 @@
 package main
 
 import (
-	"fmt"
+	"math/rand"
+	"time"
 )
 
 const (
@@ -9,32 +10,43 @@ const (
 	CHUNKS = 8
 )
 
+var rnd = rand.New(rand.NewSource(time.Now().UnixNano()))
+
 // generateRandomElements generates random elements.
 func generateRandomElements(size int) []int {
-	// ваш код здесь
+	if size <= 0 {
+		return nil
+	}
+
+	var slice = make([]int, size)
+	for i := range size {
+		slice[i] = rnd.Int()
+	}
+
+	return slice
 }
 
-// maximum returns the maximum number of elements.
-func maximum(data []int) int {
-	// ваш код здесь
-}
+// // maximum returns the maximum number of elements.
+// func maximum(data []int) int {
+// 	// ваш код здесь
+// }
 
-// maxChunks returns the maximum number of elements in a chunks.
-func maxChunks(data []int) int {
-	// ваш код здесь
-}
+// // maxChunks returns the maximum number of elements in a chunks.
+// func maxChunks(data []int) int {
+// 	// ваш код здесь
+// }
 
-func main() {
-	fmt.Printf("Генерируем %d целых чисел", SIZE)
-	// ваш код здесь
+// func main() {
+// 	fmt.Printf("Генерируем %d целых чисел", SIZE)
+// 	// ваш код здесь
 
-	fmt.Println("Ищем максимальное значение в один поток")
-	// ваш код здесь
+// 	fmt.Println("Ищем максимальное значение в один поток")
+// 	// ваш код здесь
 
-	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
+// 	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
 
-	fmt.Printf("Ищем максимальное значение в %d потоков", CHUNKS)
-	// ваш код здесь
+// 	fmt.Printf("Ищем максимальное значение в %d потоков", CHUNKS)
+// 	// ваш код здесь
 
-	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
-}
+// 	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
+// }
