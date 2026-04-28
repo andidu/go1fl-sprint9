@@ -26,10 +26,21 @@ func generateRandomElements(size int) []int {
 	return slice
 }
 
-// // maximum returns the maximum number of elements.
-// func maximum(data []int) int {
-// 	// ваш код здесь
-// }
+// maximum returns the maximum number of elements.
+func maximum(data []int) int {
+	if len(data) == 0 {
+		return 0
+	}
+	var max = data[0]
+
+	for _, item := range data {
+		if item > max {
+			max = item
+		}
+	}
+
+	return max
+}
 
 // // maxChunks returns the maximum number of elements in a chunks.
 // func maxChunks(data []int) int {
