@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"math/rand"
 	"sync"
 	"time"
@@ -83,17 +84,23 @@ func maxChunks(data []int) int {
 	return maximum(maximums)
 }
 
-// func main() {
-// 	fmt.Printf("Генерируем %d целых чисел", SIZE)
-// 	// ваш код здесь
+func main() {
+	fmt.Printf("Генерируем %d целых чисел", SIZE)
+	var slice = generateRandomElements(SIZE)
 
-// 	fmt.Println("Ищем максимальное значение в один поток")
-// 	// ваш код здесь
+	fmt.Println("Ищем максимальное значение в один поток")
+	consecutiveTimeStart := time.Now()
+	max := maximum(slice)
+	consecutiveTimeEnd := time.Now()
+	elapsed := consecutiveTimeEnd.Sub(consecutiveTimeStart).Milliseconds()
 
-// 	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
+	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
 
-// 	fmt.Printf("Ищем максимальное значение в %d потоков", CHUNKS)
-// 	// ваш код здесь
+	fmt.Printf("Ищем максимальное значение в %d потоков\n", CHUNKS)
+	concurrentTimeStart := time.Now()
+	max = maxChunks(slice)
+	concurrentTimeEnd := time.Now()
+	elapsed = concurrentTimeEnd.Sub(concurrentTimeStart).Milliseconds()
 
-// 	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
-// }
+	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
+}
